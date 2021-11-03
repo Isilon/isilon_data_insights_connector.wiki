@@ -103,6 +103,7 @@ Everything is up and running and we now need to configure Grafana to set the Inf
 
 Screenshot - Configure Grafana Data Source
 
+[[/images/configure_grafana_data_source.png]]
  
 3. Download the zip file of the Isilon Data Insights Connector to your host/laptop that is connecting to the Grafana web page. Extract the zip file and find the four (4) prebuilt dashboards which are the four JSON files. Note the location of the four JSON files for the next step.
  
@@ -110,8 +111,10 @@ Screenshot - Configure Grafana Data Source
 
 Screenshot - New Dashboard - Import
 
+[[/images/new_dashboard_import.png]]
+
 Click the "Upload .json File" button a browse the the first of the four JSON files in the zip file from step #3. Repeat for all four JSON files below:
- 
+
 grafana_ cluster_capacity_utiltization_dashboard.json
 grafana_cluster_detail_dashboard.json
 grafana_cluster_list_dashboard.json
@@ -119,52 +122,62 @@ grafana_cluster_protocol_dashboard.json
  
 Screenshot - Upload .json file
 
+[[/images/upload_json_dashboard.png]]
+
 5. You are done! Pull up each dashboards to test and look at your clusters. At first there will be no data, you will need to wait a few minutes for statistics to start populating the database (hint - refresh every 30 seconds in the upper right hand corner to start seeing data immediately).
  
 Screenshot - Prebuilt Dashboards after import
 
+[[/images/prebuilt_dashboards.png]]
+
 ## Using Grafana with Isilon Data Insights Connector
- 
+
 ### Prebuilt Dashboards
- 
+
 The four prebuilt dashboards give you the ability to do advanced cluster and performance monitoring without doing any customization.
- 
-Isilon Data Insight Cluster Summary
+
+**Isilon Data Insight Cluster Summary**
 Single pane of glass view to all your clusters on a single screen with a few key real time metrics for monitoring total nodes, nodes down, alert status, cpu, capacity, NFS throughput/ops/latency, and SMB throughput/ops/latency with a user defined refresh rate.
+
+**Isilon Data Insights Cluster Detail**
+Detailed view of a single cluster with metrics for CPU, capacity utilization, protocol ops, client connections, open files, network traffic, filesystem throughput, disk throughput, network errors, job engine activity, filesystem events, and cache stats. The dashboard can be used for real time monitoring with a user defined refresh rate or can be used to go back and look at historical data.  Both options are defined in the upper right hand corner with a time range and refresh rate.
+
+**Isilon Data Insights Cluster Capacity Utilization Table**
+Single view of all clusters capacity utilization level. Great for monitoring your clusters when they are approaching 90-95% full.
+
+**Isilon Data Insights Protocol Detail**
+Detailed view of single cluster protocol details. Can filter on selected protocol (SMB/NFS/FTP/FTP/PAPI/SyncIQ) and get very detailed information including protocol connections, protcol ops graphed against cluster CPU, protocol operational mix, throughput, latency. Again, this dashboard can monitor real time stats or go back in time and do a detailed analysis of historical data.
+
+## Customizing Dashboards
  
-Isilon Data Insights Cluster Detail
-Detailed view of a single cluster with metrics for CPU, capacity utilization, protocol ops, client connections, open files, network traffic, filesystem throughput, disk throughput, network errors, job engine activity, filesystem events, and cache stats.  The dashboard can be used for real time monitoring with a user defined refresh rate or can be used to go back and look at historical data.  Both options are defined in the upper right hand corner with a time range and refresh rate.
- 
-Isilon Data Insights Cluster Capacity Utilization Table
-Single view of all clusters capacity utilization level.  Great for monitoring your clusters when they are approaching 90-95% full.
- 
-Isilon Data Insights Protocol Detail
-Detailed view of single cluster protocol details.  Can filter on selected protocol (SMB/NFS/FTP/FTP/PAPI/SyncIQ) and get very detailed information including protocol connections, protcol ops graphed against cluster CPU, protocol operational mix, throughput, latency.  Again, this dashboard can monitor real time stats or go back in time and do a detailed analysis of historical data.
- 
-Customizing Dashboards
- 
-This is probably what you have been waiting for, how do you edit and customize one of the prebuilt dashboards or even build your own?  I won't go into every detail but its pretty easy to do since you have access to edit and change everything in the prebuilt dashboards.
- 
-Let's take a look at one of the charts to see how a graph as constructed.  I'm going to look at "Cluster SMB Operations and CPU" which charts SMB2 operations per second and correlates to the cluster CPU utilization (part of the Isilon Data Insights Protocol Detail dashboard).  Every dashboard and graph can be edited to show how the graph was built in Grafana.  Just click the graph and a menu pops up above it (screenshot below), select "Edit".
- 
+This is probably what you have been waiting for, how do you edit and customize one of the prebuilt dashboards or even build your own? I won't go into every detail but its pretty easy to do since you have access to edit and change everything in the prebuilt dashboards.
+
+Let's take a look at one of the charts to see how a graph as constructed. I'm going to look at "Cluster SMB Operations and CPU" which charts SMB2 operations per second and correlates to the cluster CPU utilization (part of the Isilon Data Insights Protocol Detail dashboard). Every dashboard and graph can be edited to show how the graph was built in Grafana. Just click the graph and a menu pops up above it (screenshot below), select "Edit".
+
 Screenshot - Cluster SMB2 Operations and CPU
- 
- 
-Once you edit a graph you will see the SELECT FROM WHERE type query that was used to query the InfluxDB database and built the graph.  Below you will see two SELECT statements that were used for the SMB OPS and CPU correlation . The first query was used for the CPU utilization and the second was used for the SMB ops chart.
- 
+
+[[/images/SMB2_ops_and_cpu.png]]
+
+Once you edit a graph you will see the SELECT FROM WHERE type query that was used to query the InfluxDB database and built the graph. Below you will see two SELECT statements that were used for the SMB OPS and CPU correlation. The first query was used for the CPU utilization and the second was used for the SMB ops chart.
+
 Screenshot - Graph Metrics
- 
- 
-What if I wanted to add a third query to this existing graph?  All I need to do is click the "+Add query" button and then create my own SQL query from the interface.  I'm going to add a very simple query for "node.clientstats.active.smb2" to also graph the active SMB clients against the SMB ops and CPU.  See the screenshot for my added query.
- 
+
+[[/images/graph_metrics.png]]
+
+What if I wanted to add a third query to this existing graph? All I need to do is click the "+Add query" button and then create my own SQL query from the interface. I'm going to add a very simple query for "node.clientstats.active.smb2" to also graph the active SMB clients against the SMB ops and CPU. See the screenshot for my added query.
+
 Screenshot - Add a third query to an existing graph
- 
+
+[[/images/add_third_query.png]]
+
 If I close out the graph metric interface (X on the right) and go back to my main protocol dashboard, I can now see the graph now has three metrics including the active SMB clients I added in my query (screenshot below).
- 
+
 Screenshot - SMB ops and CPU with active clients
 
+[[/images/SMB2_ops_cpu_and_active_clients.png]]
+
 Pretty easy right? Getting the SQL queries takes a bit of work and the best way to build your own queries is to copy those that were already used to build the prebuilt dashboards. You can even manually run SQL queries from the Linux command line, simply use the InfluxDB interface (type 'influx' and 'help').
- 
+
 ## Summary
- 
+
 Isilon InsightIQ is the preferred and supported product for Isilon cluster performance monitoring. But what if you want the ability to manage all of your Isilon performance data in an open source database and have full access to create your own visualization dashboards? Then look at the Isilon Data Insight Connector project and use the steps above to build your own Linux VM with this connector, InfluxDB, and Grafana for full control of your Isilon monitoring and performance statistics. The solution is very easy to use and offers many possibilities to create custom queries and dashboard views without writing any code and using open source products. Please provide feedback through the GitHub page for any issues, this will help the community and keep communications central to GitHub. Thanks for reading, comments welcome!
